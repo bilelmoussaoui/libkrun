@@ -1609,7 +1609,8 @@ impl<'a> AttachDevice<'a> for VsockDevice {
         let inner = Arc::new(Mutex::new(vsock));
         ctx.subscribe_events(inner.clone())?;
 
-        ctx.register(inner)?;
+        ctx.register(inner.clone())?;
+        ctx.push_exit_observer(inner);
 
         if self
             .tsi_flags
